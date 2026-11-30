@@ -1,5 +1,5 @@
 import type {Meta, StoryObj} from '@storybook/react'
-import {CharitySelector, type CharityAllocation, type CharityData} from './charity-selector'
+import {CharitySelector, type CharityAllocation, type CharityData} from '@/components/ui/charity-selector'
 
 const meta: Meta<typeof CharitySelector> = {
   title: 'UI/CharitySelector',
