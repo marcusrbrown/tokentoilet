@@ -25,7 +25,7 @@ on:
           - autoheal
         default: autoheal
       prompt:
-        description: Custom prompt for review mode
+        description: Custom prompt; runs to a branch and PR unless mode is review
         required: false
         default: ''
 
@@ -39,7 +39,7 @@ concurrency:
       github.event.pull_request.number ||
       github.event.discussion.number ||
       (github.event_name == 'schedule' && 'scheduled-maintenance') ||
-      (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal' && 'scheduled-maintenance') ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal' && !github.event.inputs.prompt && 'scheduled-maintenance') ||
       github.run_id
     }}
   cancel-in-progress: false
@@ -648,7 +648,8 @@ jobs:
           IS_SUNDAY_UTC: ${{ env.IS_SUNDAY_UTC || 'false' }}
           PROMPT: >-
             ${{
-              ((github.event_name == 'schedule') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal')) && env.SCHEDULE_PROMPT
+              (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'review' && github.event.inputs.prompt)
+              || ((github.event_name == 'schedule') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal')) && env.SCHEDULE_PROMPT
               || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'review' && github.event.inputs.prompt)
               || (github.event_name == 'pull_request' && env.PR_REVIEW_PROMPT)
               || ''
@@ -669,10 +670,12 @@ jobs:
               || ''
             }}
           # Unset defaults to working-dir, which forbids push/PR.
+          # A dispatched prompt outside review mode also needs branch-pr.
           output-mode: >-
             ${{
               (github.event_name == 'schedule'
-                || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal'))
+                || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal')
+                || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'review' && github.event.inputs.prompt))
               && 'branch-pr'
               || 'working-dir'
             }}
