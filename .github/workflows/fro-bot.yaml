@@ -130,6 +130,13 @@ env:
     If a section has no items, write "None" under the heading.
     Do not omit any heading.
 
+  FRO_BOT_SELF_REVIEW_PROMPT: |
+    This PR was opened by the review account, so GitHub cannot request its review.
+    The working tree contains the base commit. Review the actual patch with
+    `git diff {0}...{1}` and inspect changed files at {1} with `git show` as needed.
+    Do not check out the PR head or run code from it. Put file-specific findings
+    in the review body. The action posts the verdict as a COMMENT review.
+
   SCHEDULE_PROMPT: |
     Perform the daily Fro Bot pass for Token Toilet — a Web3 DeFi
     application built with Next.js 16 + React 19 + TypeScript 6 + Wagmi v2
@@ -584,7 +591,10 @@ jobs:
         (
           github.event_name == 'pull_request' &&
           !endsWith(github.event.pull_request.user.login || '', '[bot]') &&
-          (github.event.pull_request.user.login || '') != 'fro-bot'
+          (
+            github.event.pull_request.user.login != 'fro-bot' ||
+            github.event.pull_request.head.repo.full_name == github.repository
+          )
         ) ||
         github.event_name == 'schedule' ||
         github.event_name == 'workflow_dispatch' ||
@@ -630,13 +640,24 @@ jobs:
           fetch-depth: 0
           ref: >-
             ${{
-              (github.event.issue.pull_request && format('refs/pull/{0}/head', github.event.issue.number))
+              (github.event_name == 'pull_request' && github.event.pull_request.user.login == 'fro-bot' && github.event.pull_request.base.sha)
+              || (github.event.issue.pull_request && format('refs/pull/{0}/head', github.event.issue.number))
               || github.event.pull_request.head.sha
               || ''
             }}
           # FRO_BOT_PAT: write on contents/issues/PRs/discussions, this repo only.
           token: ${{ secrets.FRO_BOT_PAT }}
           persist-credentials: false
+
+      - name: Ensure the Fro Bot PR head is available for review
+        # Keep the local setup action and dependency install on the base checkout.
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'fro-bot'
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if ! git cat-file -e "${HEAD_SHA}^{commit}"; then
+            git fetch --no-tags --no-recurse-submodules origin "$HEAD_SHA"
+          fi
 
       - name: Setup project
         uses: ./.github/actions/setup
@@ -651,6 +672,9 @@ jobs:
               (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'review' && github.event.inputs.prompt)
               || ((github.event_name == 'schedule') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal')) && env.SCHEDULE_PROMPT
               || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'review' && github.event.inputs.prompt)
+              || (github.event_name == 'pull_request' && github.event.pull_request.user.login == 'fro-bot' &&
+                  format('{0}{1}', env.PR_REVIEW_PROMPT,
+                    format(env.FRO_BOT_SELF_REVIEW_PROMPT, github.event.pull_request.base.sha, github.event.pull_request.head.sha)))
               || (github.event_name == 'pull_request' && env.PR_REVIEW_PROMPT)
               || ''
             }}
