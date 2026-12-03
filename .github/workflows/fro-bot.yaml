@@ -25,7 +25,7 @@ on:
           - autoheal
         default: autoheal
       prompt:
-        description: Custom prompt for review mode
+        description: Custom prompt; runs to a branch and PR unless mode is review
         required: false
         default: ''
 
@@ -39,7 +39,7 @@ concurrency:
       github.event.pull_request.number ||
       github.event.discussion.number ||
       (github.event_name == 'schedule' && 'scheduled-maintenance') ||
-      (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal' && 'scheduled-maintenance') ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal' && !github.event.inputs.prompt && 'scheduled-maintenance') ||
       github.run_id
     }}
   cancel-in-progress: false
@@ -642,13 +642,14 @@ jobs:
         uses: ./.github/actions/setup
 
       - name: Run Fro Bot
-        uses: fro-bot/agent@fd03a1462f6f563ef52dd7c5083c7dfa297ef2b6 # v0.158.1
+        uses: fro-bot/agent@c1e055a1de5a87c7dd5369081d9750581676dbef # v0.159.0
         env:
           OPENCODE_PROMPT_ARTIFACT: 'true'
           IS_SUNDAY_UTC: ${{ env.IS_SUNDAY_UTC || 'false' }}
           PROMPT: >-
             ${{
-              ((github.event_name == 'schedule') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal')) && env.SCHEDULE_PROMPT
+              (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'review' && github.event.inputs.prompt)
+              || ((github.event_name == 'schedule') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal')) && env.SCHEDULE_PROMPT
               || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'review' && github.event.inputs.prompt)
               || (github.event_name == 'pull_request' && env.PR_REVIEW_PROMPT)
               || ''
@@ -669,10 +670,12 @@ jobs:
               || ''
             }}
           # Unset defaults to working-dir, which forbids push/PR.
+          # A dispatched prompt outside review mode also needs branch-pr.
           output-mode: >-
             ${{
               (github.event_name == 'schedule'
-                || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal'))
+                || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'autoheal')
+                || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'review' && github.event.inputs.prompt))
               && 'branch-pr'
               || 'working-dir'
             }}
