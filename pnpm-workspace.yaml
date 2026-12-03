@@ -63,7 +63,7 @@ overrides:
   vite@>=8.0.0 <=8.0.4: '>=8.0.5'
   # GHSA-37g9-w4hg-h9qr: cap pending automatic pong responses within each major.
   webpack-bundle-analyzer>ws@>=7.0.0 <7.5.14: 7.5.14
-  ws@>=8.0.0 <8.23.0: 8.23.0
+  ws@>=8.0.0 <8.23.0: 8.23.1
   yaml@>=2.0.0 <2.8.3: '>=2.8.3'
   # GHSA-mrhx-c7xc-m3w5 has no zod 3.x patch. @reown/appkit-wallet (pins zod 3.22.4) and
   # @coinbase/cdp-sdk (^3.25.76) are transitive consumers; forcing the first patched
