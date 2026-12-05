@@ -32,7 +32,7 @@ overrides:
   socket.io-parser@>=4.0.0 <4.2.6: '>=4.2.6'
   source-map-js@<1.2.2: '>=1.2.2'
   storybook@>=10.0.0-beta.0 <10.2.10: '>=10.2.10'
-  undici@>=7.23.0 <7.28.0: 7.30.2
+  undici@>=7.23.0 <7.28.0: 7.30.3
   vite@>=7.1.0 <=7.1.10: '>=8.3.3'
   vite@>=8.0.0 <=8.0.4: '>=8.0.5'
   webpack-bundle-analyzer>ws@>=7.0.0 <7.5.14: 7.5.14
@@ -7076,8 +7076,8 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  undici@7.30.2:
-    resolution: {integrity: sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==}
+  undici@7.30.3:
+    resolution: {integrity: sha512-Zlb+QdzEW3+j3Yt5GyAycC7nFHhrGQaZhK0C65WWslTvEh11sN3G5EkBkboFt+dcNZEGSFuK3XoDSq6YqmXo5Q==}
     engines: {node: '>=20.18.1'}
 
   unicode-canonical-property-names-ecmascript@2.0.1:
@@ -13703,7 +13703,7 @@ snapshots:
       saxes: 6.0.0
       symbol-tree: 3.2.4
       tough-cookie: 6.0.2
-      undici: 7.30.2
+      undici: 7.30.3
       w3c-xmlserializer: 5.0.0
       webidl-conversions: 8.0.1
       whatwg-mimetype: 5.0.0
@@ -15817,7 +15817,7 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  undici@7.30.2: {}
+  undici@7.30.3: {}
 
   unicode-canonical-property-names-ecmascript@2.0.1: {}
 
