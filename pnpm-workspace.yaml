@@ -58,7 +58,7 @@ overrides:
   socket.io-parser@>=4.0.0 <4.2.6: '>=4.2.6'
   source-map-js@<1.2.2: '>=1.2.2'
   storybook@>=10.0.0-beta.0 <10.2.10: '>=10.2.10'
-  undici@>=7.23.0 <7.28.0: 7.30.2
+  undici@>=7.23.0 <7.28.0: 7.30.3
   vite@>=7.1.0 <=7.1.10: '>=8.3.3'
   vite@>=8.0.0 <=8.0.4: '>=8.0.5'
   # GHSA-37g9-w4hg-h9qr: cap pending automatic pong responses within each major.
