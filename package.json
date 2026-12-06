@@ -91,7 +91,7 @@
     "jsdom": "29.1.1",
     "lint-staged": "17.6.3",
     "postcss": "8.5.34",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "simple-git-hooks": "2.14.0",
     "storybook": "10.6.10",
     "tailwind-merge": "3.7.3",
