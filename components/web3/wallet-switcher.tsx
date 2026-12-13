@@ -7,9 +7,8 @@ import {useState} from 'react'
 import {Badge} from '@/components/ui/badge'
 import {Button} from '@/components/ui/button'
 import {Card} from '@/components/ui/card'
+import {useWalletSwitcher, type ConnectedWallet} from '@/hooks/use-wallet-switcher'
 import {formatAddress} from '@/lib/utils'
-
-import {useWalletSwitcher, type ConnectedWallet} from '../../hooks/use-wallet-switcher'
 
 export interface WalletSwitcherProps {
   /**

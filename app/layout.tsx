@@ -2,8 +2,8 @@ import type {Metadata} from 'next/types'
 
 import {Inter} from 'next/font/google'
 
+import {Providers} from '@/app/providers'
 import {ErrorBoundary} from '@/components/error-boundary'
-import {Providers} from './providers'
 import './globals.css'
 
 const inter = Inter({subsets: ['latin']})
