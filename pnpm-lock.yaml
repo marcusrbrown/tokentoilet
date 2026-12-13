@@ -9,7 +9,7 @@ overrides:
   '@isaacs/brace-expansion@<=5.0.0': '>=5.0.1'
   '@metamask/sdk-communication-layer@>=0.16.0 <=0.33.0': '>=0.33.1'
   '@metamask/sdk@>=0.16.0 <=0.33.0': '>=0.33.1'
-  '@walletconnect/jsonrpc-ws-connection>ws@>=7.0.0 <7.5.14': 7.5.14
+  '@walletconnect/jsonrpc-ws-connection>ws@>=7.0.0 <7.5.14': 7.5.15
   axios@>=1.0.0 <1.18.0: '>=1.18.0'
   bn.js@<4.12.3: '>=4.12.3'
   brace-expansion@<1.1.13 || >=4.0.0 <5.0.9: '>=5.0.9'
@@ -35,8 +35,8 @@ overrides:
   undici@>=7.23.0 <7.28.0: 7.30.5
   vite@>=7.1.0 <=7.1.10: '>=8.3.3'
   vite@>=8.0.0 <=8.0.4: '>=8.0.5'
-  webpack-bundle-analyzer>ws@>=7.0.0 <7.5.14: 7.5.14
-  ws@>=8.0.0 <8.23.0: 8.23.1
+  webpack-bundle-analyzer>ws@>=7.0.0 <7.5.14: 7.5.15
+  ws@>=8.0.0 <8.23.0: 8.23.2
   yaml@>=2.0.0 <2.8.3: '>=2.8.3'
   zod@<4.6.6: 4.6.7
 
@@ -5272,7 +5272,7 @@ packages:
   isows@1.0.7:
     resolution: {integrity: sha512-I1fSfDCZL5P0v33sVqeTDSpcstAg/N+wF5HS033mogOVIp4B+oHC7oOCsA3axAbBSGTJ8QubbNmnIRN/h8U7hg==}
     peerDependencies:
-      ws: 8.23.1
+      ws: 8.23.2
 
   istanbul-lib-coverage@3.2.2:
     resolution: {integrity: sha512-O8dpsF+r0WV/8MNRKfnmrtCWhuKjxrq2w+jpzBL5UZKTi2LeVWnWOmWRxFlesJONmc+wLAGvKQZEOanko0LFTg==}
@@ -7509,8 +7509,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@7.5.14:
-    resolution: {integrity: sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==}
+  ws@7.5.15:
+    resolution: {integrity: sha512-BJnqpJuX9+Jc4vWQXoqKT7rjr5k5kc6PfFjtc8MeMgZGRaEBVcMwOpXqh5JIfSnm27PDlllxHggyUvB8CSMM1g==}
     engines: {node: '>=8.3.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -7523,6 +7523,18 @@ packages:
 
   ws@8.23.1:
     resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -10109,7 +10121,7 @@ snapshots:
       '@solana/functional': 5.5.1(typescript@6.0.3)
       '@solana/rpc-subscriptions-spec': 5.5.1(typescript@6.0.3)
       '@solana/subscribable': 5.5.1(typescript@6.0.3)
-      ws: 8.23.1
+      ws: 8.23.2
     optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -11275,7 +11287,7 @@ snapshots:
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/safe-json': 1.0.2
       events: 3.3.0
-      ws: 7.5.14
+      ws: 7.5.15
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -15570,7 +15582,7 @@ snapshots:
       recast: 0.23.21
       semver: 7.8.6
       use-sync-external-store: 1.7.0(react@19.3.1)
-      ws: 8.23.1
+      ws: 8.23.2
     optionalDependencies:
       '@types/react': 19.3.3
       prettier: 3.10.2
@@ -16178,7 +16190,7 @@ snapshots:
       opener: 1.5.2
       picocolors: 1.1.1
       sirv: 2.0.4
-      ws: 7.5.14
+      ws: 7.5.15
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -16317,9 +16329,11 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@7.5.14: {}
+  ws@7.5.15: {}
 
   ws@8.23.1: {}
+
+  ws@8.23.2: {}
 
   wsl-utils@0.1.0:
     dependencies:
