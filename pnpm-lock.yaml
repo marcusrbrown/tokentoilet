@@ -49,7 +49,7 @@ importers:
         version: 1.8.24(@types/react@19.3.3)(debug@4.4.3(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7)
       '@reown/appkit-adapter-wagmi':
         specifier: ^1.7.18
-        version: 1.8.24(00a5f70badd48c74ca3cc899b8e1effe)
+        version: 1.8.24(a0b4758924f590c61fdc8ecced6db0e3)
       '@tanstack/react-query':
         specifier: ^5.66.0
         version: 5.104.0(react@19.3.1)
@@ -88,7 +88,7 @@ importers:
         version: 4.2.0
       wagmi:
         specifier: ^3.0.0
-        version: 3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@tanstack/query-core@5.104.0)(@tanstack/react-query@5.104.0(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(viem@2.58.11(typescript@6.0.3)(zod@4.6.7))
+        version: 3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@tanstack/query-core@5.104.0)(@tanstack/react-query@5.104.0(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(viem@2.58.12(typescript@6.0.3)(zod@4.6.7))
       zod:
         specifier: ^4.6.6
         version: 4.6.7
@@ -226,8 +226,8 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
       viem:
-        specifier: 2.58.11
-        version: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+        specifier: 2.58.12
+        version: 2.58.12(typescript@6.0.3)(zod@4.6.7)
       vite:
         specifier: 8.4.2
         version: 8.4.2(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
@@ -1679,6 +1679,9 @@ packages:
   '@noble/hashes@1.8.0':
     resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
     engines: {node: ^14.21.3 || >=16}
+
+  '@noble/post-quantum@0.4.1':
+    resolution: {integrity: sha512-TRXjvnY9jAFNWbxOx+pKt21BNsCEWKFjMbIKwdx9CQXBudDanpY20EfOcooV7DIsRS/+Mf8D8utpUPjfGrQ8fA==}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -6035,11 +6038,14 @@ packages:
     resolution: {integrity: sha512-19YVAg7T+WTrxggPukVq7DjTv6+PJ867TmhCvBsYwmbFCsZd344rq2Ld1p0wo8f8Qrrhgp82c6FJRqdXWtSEhg==}
     engines: {node: '>= 0.4'}
 
-  ox@0.14.67:
-    resolution: {integrity: sha512-6v6UlwgsmiyTujZp0aVDuN8uIBAtl/QZadBADFRZ2zp1+CM9TqDzd+rPKJ5PYvWPlCvz8JvoO9dTr42+1PhBhA==}
+  ox@0.16.4:
+    resolution: {integrity: sha512-zqQ1ZM3uAe5oJwvkc14e+0++HU4gZwc2svTEqsHxVuBSlF9PQBVc6dIvukac0CaeB7SPaOwjDtmMAO5igq8gPw==}
     peerDependencies:
+      fastslhdsa: ^0.1.0
       typescript: '>=5.4.0'
     peerDependenciesMeta:
+      fastslhdsa:
+        optional: true
       typescript:
         optional: true
 
@@ -7295,8 +7301,8 @@ packages:
     resolution: {integrity: sha512-zj/ob3UsvJGN0whEAKFp53REA5X66hvffVqoCtVQAakJKnKlH+/PcOfMoFwIG/o4rElqLv/ycAFlx8ZlXUorCg==}
     engines: {node: '>=18.12.0'}
 
-  viem@2.58.11:
-    resolution: {integrity: sha512-8LuMJIx1aTyXARSkXheS4DonqkpvPeqTG6rh05UwGgX/BNBe8I2iixi9GGYX7yyAPwcGaaqIWSm44Vac/J3YdA==}
+  viem@2.58.12:
+    resolution: {integrity: sha512-Jstj4fdDYtohsKMqidKPcBWcHf8botY29pjR5yx5+focVhoqvhatsJgAxnD+rzLm9ZGqnPDcAkknCIAZ7VFl5A==}
     peerDependencies:
       mppx: '>=0.17.0'
       typescript: '>=5.0.4'
@@ -8434,13 +8440,14 @@ snapshots:
       idb-keyval: 6.2.1
       ox: 0.6.9(typescript@6.0.3)(zod@4.6.7)
       preact: 10.24.2
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
       zustand: 5.0.3(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.4.0(react@19.3.1))
     transitivePeerDependencies:
       - '@types/react'
       - bufferutil
       - debug
       - fastestsmallesttextencoderdecoder
+      - fastslhdsa
       - immer
       - mppx
       - react
@@ -8538,12 +8545,13 @@ snapshots:
       jose: 6.2.12
       md5: 2.3.0
       uncrypto: 0.1.3
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
       zod: 4.6.7
     transitivePeerDependencies:
       - bufferutil
       - debug
       - fastestsmallesttextencoderdecoder
+      - fastslhdsa
       - mppx
       - supports-color
       - typescript
@@ -8558,11 +8566,12 @@ snapshots:
       idb-keyval: 6.2.1
       ox: 0.6.9(typescript@6.0.3)(zod@4.6.7)
       preact: 10.24.2
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
       zustand: 5.0.3(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.4.0(react@19.3.1))
     transitivePeerDependencies:
       - '@types/react'
       - bufferutil
+      - fastslhdsa
       - immer
       - mppx
       - react
@@ -9221,6 +9230,10 @@ snapshots:
 
   '@noble/hashes@1.8.0': {}
 
+  '@noble/post-quantum@0.4.1':
+    dependencies:
+      '@noble/hashes': 1.8.0
+
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
       '@nodelib/fs.stat': 2.0.5
@@ -9393,7 +9406,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@reown/appkit-adapter-wagmi@1.8.24(00a5f70badd48c74ca3cc899b8e1effe)':
+  '@reown/appkit-adapter-wagmi@1.8.24(a0b4758924f590c61fdc8ecced6db0e3)':
     dependencies:
       '@reown/appkit': 1.8.24(@types/react@19.3.3)(debug@4.4.3(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7)
       '@reown/appkit-common': 1.8.24(typescript@6.0.3)(zod@4.6.7)
@@ -9402,13 +9415,13 @@ snapshots:
       '@reown/appkit-scaffold-ui': 1.8.24(@types/react@19.3.3)(debug@4.4.3(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
       '@reown/appkit-utils': 1.8.24(@types/react@19.3.3)(debug@4.4.3(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(valtio@2.1.7(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
       '@reown/appkit-wallet': 1.8.24(typescript@6.0.3)
-      '@wagmi/core': 3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.11(typescript@6.0.3)(zod@4.6.7))
+      '@wagmi/core': 3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.12(typescript@6.0.3)(zod@4.6.7))
       '@walletconnect/universal-provider': 2.23.7(typescript@6.0.3)(zod@4.6.7)
       valtio: 2.1.7(@types/react@19.3.3)(react@19.3.1)
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
-      wagmi: 3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@tanstack/query-core@5.104.0)(@tanstack/react-query@5.104.0(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(viem@2.58.11(typescript@6.0.3)(zod@4.6.7))
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
+      wagmi: 3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@tanstack/query-core@5.104.0)(@tanstack/react-query@5.104.0(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(viem@2.58.12(typescript@6.0.3)(zod@4.6.7))
     optionalDependencies:
-      '@wagmi/connectors': 8.2.0(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@wagmi/core@3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.11(typescript@6.0.3)(zod@4.6.7)))(typescript@6.0.3)(viem@2.58.11(typescript@6.0.3)(zod@4.6.7))
+      '@wagmi/connectors': 8.2.0(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@wagmi/core@3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.12(typescript@6.0.3)(zod@4.6.7)))(typescript@6.0.3)(viem@2.58.12(typescript@6.0.3)(zod@4.6.7))
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -9439,6 +9452,7 @@ snapshots:
       - debug
       - encoding
       - fastestsmallesttextencoderdecoder
+      - fastslhdsa
       - immer
       - ioredis
       - mppx
@@ -9454,9 +9468,10 @@ snapshots:
     dependencies:
       big.js: 6.2.2
       dayjs: 1.11.13
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
     transitivePeerDependencies:
       - bufferutil
+      - fastslhdsa
       - mppx
       - typescript
       - utf-8-validate
@@ -9468,7 +9483,7 @@ snapshots:
       '@reown/appkit-wallet': 1.8.24(typescript@6.0.3)
       '@walletconnect/universal-provider': 2.23.7(typescript@6.0.3)(zod@4.6.7)
       valtio: 2.1.7(@types/react@19.3.3)(react@19.3.1)
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -9490,6 +9505,7 @@ snapshots:
       - bufferutil
       - db0
       - encoding
+      - fastslhdsa
       - ioredis
       - mppx
       - react
@@ -9529,6 +9545,7 @@ snapshots:
       - debug
       - encoding
       - fastestsmallesttextencoderdecoder
+      - fastslhdsa
       - immer
       - ioredis
       - mppx
@@ -9576,6 +9593,7 @@ snapshots:
       - debug
       - encoding
       - fastestsmallesttextencoderdecoder
+      - fastslhdsa
       - immer
       - ioredis
       - mppx
@@ -9617,6 +9635,7 @@ snapshots:
       - bufferutil
       - db0
       - encoding
+      - fastslhdsa
       - ioredis
       - mppx
       - react
@@ -9635,7 +9654,7 @@ snapshots:
       '@walletconnect/logger': 3.0.2
       '@walletconnect/universal-provider': 2.23.7(typescript@6.0.3)(zod@4.6.7)
       valtio: 2.1.7(@types/react@19.3.3)(react@19.3.1)
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
     optionalDependencies:
       '@base-org/account': 2.4.0(@types/react@19.3.3)(debug@4.4.3(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7)
       '@coinbase/wallet-sdk': 4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7)
@@ -9664,6 +9683,7 @@ snapshots:
       - debug
       - encoding
       - fastestsmallesttextencoderdecoder
+      - fastslhdsa
       - immer
       - ioredis
       - mppx
@@ -9683,6 +9703,7 @@ snapshots:
       zod: 4.6.7
     transitivePeerDependencies:
       - bufferutil
+      - fastslhdsa
       - mppx
       - typescript
       - utf-8-validate
@@ -9701,7 +9722,7 @@ snapshots:
       bs58: 6.0.0
       semver: 7.7.2
       valtio: 2.1.7(@types/react@19.3.3)(react@19.3.1)
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
     optionalDependencies:
       '@lit/react': 1.0.8(@types/react@19.3.3)
     transitivePeerDependencies:
@@ -9727,6 +9748,7 @@ snapshots:
       - debug
       - encoding
       - fastestsmallesttextencoderdecoder
+      - fastslhdsa
       - immer
       - ioredis
       - mppx
@@ -9798,6 +9820,7 @@ snapshots:
       events: 3.3.0
     transitivePeerDependencies:
       - bufferutil
+      - fastslhdsa
       - mppx
       - typescript
       - utf-8-validate
@@ -9807,9 +9830,10 @@ snapshots:
   '@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7)':
     dependencies:
       '@safe-global/safe-gateway-typescript-sdk': 3.23.1
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
     transitivePeerDependencies:
       - bufferutil
+      - fastslhdsa
       - mppx
       - typescript
       - utf-8-validate
@@ -11166,21 +11190,21 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.1.1
 
-  '@wagmi/connectors@8.2.0(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@wagmi/core@3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.11(typescript@6.0.3)(zod@4.6.7)))(typescript@6.0.3)(viem@2.58.11(typescript@6.0.3)(zod@4.6.7))':
+  '@wagmi/connectors@8.2.0(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@wagmi/core@3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.12(typescript@6.0.3)(zod@4.6.7)))(typescript@6.0.3)(viem@2.58.12(typescript@6.0.3)(zod@4.6.7))':
     dependencies:
-      '@wagmi/core': 3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.11(typescript@6.0.3)(zod@4.6.7))
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+      '@wagmi/core': 3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.12(typescript@6.0.3)(zod@4.6.7))
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
     optionalDependencies:
       '@coinbase/wallet-sdk': 4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7)
       '@safe-global/safe-apps-provider': 0.18.6(typescript@6.0.3)(zod@4.6.7)
       '@safe-global/safe-apps-sdk': 9.1.0(typescript@6.0.3)(zod@4.6.7)
       typescript: 6.0.3
 
-  '@wagmi/core@3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.11(typescript@6.0.3)(zod@4.6.7))':
+  '@wagmi/core@3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.12(typescript@6.0.3)(zod@4.6.7))':
     dependencies:
       eventemitter3: 5.0.1
       mipd: 0.0.7(typescript@6.0.3)
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
       zustand: 5.0.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.4.0(react@19.3.1))
     optionalDependencies:
       '@tanstack/query-core': 5.104.0
@@ -14707,12 +14731,13 @@ snapshots:
       object-keys: 1.1.1
       safe-push-apply: 1.0.0
 
-  ox@0.14.67(typescript@6.0.3)(zod@4.6.7):
+  ox@0.16.4(typescript@6.0.3)(zod@4.6.7):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
+      '@noble/post-quantum': 0.4.1
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@6.0.3)(zod@4.6.7)
@@ -16066,7 +16091,7 @@ snapshots:
 
   verkit@0.3.2: {}
 
-  viem@2.58.11(typescript@6.0.3)(zod@4.6.7):
+  viem@2.58.12(typescript@6.0.3)(zod@4.6.7):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
@@ -16074,12 +16099,13 @@ snapshots:
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@6.0.3)(zod@4.6.7)
       isows: 1.0.7(ws@8.23.1)
-      ox: 0.14.67(typescript@6.0.3)(zod@4.6.7)
+      ox: 0.16.4(typescript@6.0.3)(zod@4.6.7)
       ws: 8.23.1
     optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
       - bufferutil
+      - fastslhdsa
       - utf-8-validate
       - zod
 
@@ -16146,14 +16172,14 @@ snapshots:
     dependencies:
       xml-name-validator: 5.0.0
 
-  wagmi@3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@tanstack/query-core@5.104.0)(@tanstack/react-query@5.104.0(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(viem@2.58.11(typescript@6.0.3)(zod@4.6.7)):
+  wagmi@3.7.7(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@tanstack/query-core@5.104.0)(@tanstack/react-query@5.104.0(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(viem@2.58.12(typescript@6.0.3)(zod@4.6.7)):
     dependencies:
       '@tanstack/react-query': 5.104.0(react@19.3.1)
-      '@wagmi/connectors': 8.2.0(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@wagmi/core@3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.11(typescript@6.0.3)(zod@4.6.7)))(typescript@6.0.3)(viem@2.58.11(typescript@6.0.3)(zod@4.6.7))
-      '@wagmi/core': 3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.11(typescript@6.0.3)(zod@4.6.7))
+      '@wagmi/connectors': 8.2.0(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@wagmi/core@3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.12(typescript@6.0.3)(zod@4.6.7)))(typescript@6.0.3)(viem@2.58.12(typescript@6.0.3)(zod@4.6.7))
+      '@wagmi/core': 3.6.5(@tanstack/query-core@5.104.0)(@types/react@19.3.3)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.12(typescript@6.0.3)(zod@4.6.7))
       react: 19.3.1
       use-sync-external-store: 1.4.0(react@19.3.1)
-      viem: 2.58.11(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.12(typescript@6.0.3)(zod@4.6.7)
     optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
