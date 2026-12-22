@@ -59,7 +59,7 @@
     "@eslint-react/eslint-plugin": "5.30.9",
     "@next/bundle-analyzer": "16.5.1",
     "@next/eslint-plugin-next": "16.5.1",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@storybook/addon-essentials": "9.0.0-alpha.12",
     "@storybook/addon-interactions": "9.0.0-alpha.10",
     "@storybook/addon-links": "10.6.10",
