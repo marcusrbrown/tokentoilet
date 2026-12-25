@@ -672,7 +672,7 @@ jobs:
         uses: ./.github/actions/setup
 
       - name: Run Fro Bot
-        uses: fro-bot/agent@f327a8d1b21661dfd3522d7ac482894a1824887e # v0.168.0
+        uses: fro-bot/agent@93d1e91252fe1dfbb7c72ac1620cb3005a2d257b # v0.171.0
         env:
           OPENCODE_PROMPT_ARTIFACT: 'true'
           IS_SUNDAY_UTC: ${{ env.IS_SUNDAY_UTC || 'false' }}
