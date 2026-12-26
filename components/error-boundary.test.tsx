@@ -2,7 +2,7 @@ import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {ErrorBoundary} from './error-boundary'
+import {ErrorBoundary} from '@/components/error-boundary'
 
 function ThrowingComponent({shouldThrow}: {shouldThrow: boolean}) {
   if (shouldThrow) {
