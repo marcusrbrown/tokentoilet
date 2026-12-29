@@ -2,7 +2,7 @@ import {fireEvent, render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 
-import {CharitySelector, type CharityAllocation, type CharityData} from './charity-selector'
+import {CharitySelector, type CharityAllocation, type CharityData} from '@/components/ui/charity-selector'
 
 // Mock Next.js Image component
 vi.mock('next/image', () => ({
