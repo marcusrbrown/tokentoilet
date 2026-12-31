@@ -1,13 +1,12 @@
 import type {Address} from 'viem'
 import {fireEvent, render, screen} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi, type MockedFunction} from 'vitest'
+import {TokenDetail} from '@/components/web3/token-detail'
 import {useTokenMetadata} from '@/hooks/use-token-metadata'
 import {useWallet} from '@/hooks/use-wallet'
 import type {CategorizedToken} from '@/lib/web3/token-filtering'
 import {TokenCategory, TokenValueClass} from '@/lib/web3/token-filtering'
 import {TokenRiskScore} from '@/lib/web3/token-metadata'
-
-import {TokenDetail} from './token-detail'
 
 // Mock hooks with simple returns
 vi.mock('@/hooks/use-token-metadata')

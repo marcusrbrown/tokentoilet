@@ -33,10 +33,13 @@ import dynamic from 'next/dynamic'
 import {Suspense} from 'react'
 import {WalletDashboardSkeleton} from '@/components/ui/skeletons'
 
-const WalletDashboardComponent = dynamic(async () => import('../wallet-dashboard').then(mod => mod.WalletDashboard), {
-  loading: () => <WalletDashboardSkeleton />,
-  ssr: false,
-})
+const WalletDashboardComponent = dynamic(
+  async () => import('@/components/web3/wallet-dashboard').then(mod => mod.WalletDashboard),
+  {
+    loading: () => <WalletDashboardSkeleton />,
+    ssr: false,
+  },
+)
 
 export function DynamicWalletDashboard(props: ComponentProps<typeof WalletDashboardComponent>) {
   return (

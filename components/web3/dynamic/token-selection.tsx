@@ -28,10 +28,13 @@ import dynamic from 'next/dynamic'
 import {Suspense} from 'react'
 import {TokenSelectionSkeleton} from '@/components/ui/skeletons'
 
-const TokenSelectionComponent = dynamic(async () => import('../token-selection').then(mod => mod.TokenSelection), {
-  loading: () => <TokenSelectionSkeleton />,
-  ssr: false,
-})
+const TokenSelectionComponent = dynamic(
+  async () => import('@/components/web3/token-selection').then(mod => mod.TokenSelection),
+  {
+    loading: () => <TokenSelectionSkeleton />,
+    ssr: false,
+  },
+)
 
 export function DynamicTokenSelection(props: ComponentProps<typeof TokenSelectionComponent>) {
   return (

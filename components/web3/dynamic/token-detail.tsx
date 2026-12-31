@@ -33,10 +33,13 @@ import dynamic from 'next/dynamic'
 import {Suspense} from 'react'
 import {TokenDetailSkeleton} from '@/components/ui/skeletons'
 
-const TokenDetailComponent = dynamic(async () => import('../token-detail').then(mod => mod.TokenDetail), {
-  loading: () => <TokenDetailSkeleton />,
-  ssr: false,
-})
+const TokenDetailComponent = dynamic(
+  async () => import('@/components/web3/token-detail').then(mod => mod.TokenDetail),
+  {
+    loading: () => <TokenDetailSkeleton />,
+    ssr: false,
+  },
+)
 
 export function DynamicTokenDetail(props: ComponentProps<typeof TokenDetailComponent>) {
   return (

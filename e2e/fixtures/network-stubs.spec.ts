@@ -1,7 +1,6 @@
 import type {Page} from '@playwright/test'
 import {expect, test} from '@playwright/test'
-import {acknowledgeAndTypeConfirmation, confirmBurn, continueToConfirm, selectToken} from '../helpers/interaction'
-import {installNetworkStubs} from './network-stubs'
+import {installNetworkStubs} from '@/e2e/fixtures/network-stubs'
 import {
   ALL_TOKEN_FIXTURES,
   DISPOSABLE_TOKEN,
@@ -10,8 +9,9 @@ import {
   SIX_DECIMAL_TOKEN,
   SPOOFED_USDC_TOKEN,
   type TokenFixture,
-} from './tokens'
-import {installSyntheticWallet} from './wallet-provider'
+} from '@/e2e/fixtures/tokens'
+import {installSyntheticWallet} from '@/e2e/fixtures/wallet-provider'
+import {acknowledgeAndTypeConfirmation, confirmBurn, continueToConfirm, selectToken} from '@/e2e/helpers/interaction'
 
 async function selectAndConfirmBurn(page: Page, token: TokenFixture): Promise<void> {
   // Playwright's real `.click()` hangs against this app's rendered page:

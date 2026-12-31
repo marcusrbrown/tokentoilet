@@ -1,8 +1,8 @@
 import type {Page} from '@playwright/test'
 import {expect, test} from '@playwright/test'
-import {installNetworkStubs} from './fixtures/network-stubs'
-import {CONSTRUCTION_TOKEN_ALPHA, CONSTRUCTION_TOKEN_BETA, DISPOSABLE_TOKEN} from './fixtures/tokens'
-import {getRecordedRequests, installSyntheticWallet} from './fixtures/wallet-provider'
+import {installNetworkStubs} from '@/e2e/fixtures/network-stubs'
+import {CONSTRUCTION_TOKEN_ALPHA, CONSTRUCTION_TOKEN_BETA, DISPOSABLE_TOKEN} from '@/e2e/fixtures/tokens'
+import {getRecordedRequests, installSyntheticWallet} from '@/e2e/fixtures/wallet-provider'
 import {
   acknowledgeAndTypeConfirmation,
   burnPhrase,
@@ -11,7 +11,7 @@ import {
   dispatchClick,
   dispatchFill,
   selectToken,
-} from './helpers/interaction'
+} from '@/e2e/helpers/interaction'
 
 const FULL_BURN_ADDRESS = '0x000000000000000000000000000000000000dEaD'
 const ACKNOWLEDGEMENT_LABEL = 'I acknowledge that these tokens will be permanently burned and cannot be recovered.'

@@ -29,7 +29,7 @@ import {Suspense} from 'react'
 import {GenericSkeleton} from '@/components/ui/skeletons'
 
 const WalletConnectionModalComponent = dynamic(
-  async () => import('../wallet-connection-modal').then(mod => mod.WalletConnectionModal),
+  async () => import('@/components/web3/wallet-connection-modal').then(mod => mod.WalletConnectionModal),
   {
     loading: () => <GenericSkeleton height="h-96" />,
     ssr: false,

@@ -21,7 +21,7 @@ pnpm validate                # Full validation: lint + types + test + design-sys
 
 ## Code Style
 - **Package manager**: pnpm (enforced)
-- **Imports**: Use `@/*` path alias. Use `useWallet` hook, not direct wagmi/AppKit hooks
+- **Imports**: Use the `@/*` path alias for every project module, including `./` siblings, `import()` and `vi.mock` (lint-enforced; stylesheets and the loader files listed in `eslint.config.ts` are exempt). Use `useWallet` hook, not direct wagmi/AppKit hooks
 - **Types**: Strict mode. Never use `as any`, `@ts-ignore`, or `@ts-expect-error`
 - **Components**: Web3 components require `'use client'`. Use design system from `@/components/ui/*`
 - **Styling**: Tailwind v4 CSS-first (no tailwind.config.ts). Use CSS custom properties in `@theme` blocks

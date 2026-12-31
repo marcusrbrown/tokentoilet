@@ -28,10 +28,13 @@ import dynamic from 'next/dynamic'
 import {Suspense} from 'react'
 import {GenericSkeleton} from '@/components/ui/skeletons'
 
-const TokenApprovalComponent = dynamic(async () => import('../token-approval').then(mod => mod.TokenApproval), {
-  loading: () => <GenericSkeleton height="h-80" />,
-  ssr: false,
-})
+const TokenApprovalComponent = dynamic(
+  async () => import('@/components/web3/token-approval').then(mod => mod.TokenApproval),
+  {
+    loading: () => <GenericSkeleton height="h-80" />,
+    ssr: false,
+  },
+)
 
 export function DynamicTokenApproval(props: ComponentProps<typeof TokenApprovalComponent>) {
   return (

@@ -2,8 +2,8 @@ import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {AppToaster, CustomToast} from './toast'
-import {toastNotifications} from './toast-notifications'
+import {AppToaster, CustomToast} from '@/components/ui/toast'
+import {toastNotifications} from '@/components/ui/toast-notifications'
 
 // Mock react-hot-toast
 const mockToastCustom = vi.hoisted(() => vi.fn())

@@ -10,7 +10,7 @@ import {
   TransactionCardSkeleton,
   TransactionHashSkeleton,
   WalletButtonSkeleton,
-} from './skeleton'
+} from '@/components/ui/skeleton'
 
 describe('Skeleton', () => {
   it('renders basic skeleton with default props', () => {

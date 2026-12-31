@@ -1,9 +1,8 @@
 import type {Meta, StoryObj} from '@storybook/react'
+import {TokenDetail} from '@/components/web3/token-detail'
 import type {CategorizedToken} from '@/lib/web3/token-filtering'
 import {TokenCategory, TokenValueClass} from '@/lib/web3/token-filtering'
 import {TokenRiskScore} from '@/lib/web3/token-metadata'
-
-import {TokenDetail} from './token-detail'
 
 const mockToken = (overrides: Partial<CategorizedToken> = {}): CategorizedToken => ({
   address: `0x${'a'.repeat(40)}`,
