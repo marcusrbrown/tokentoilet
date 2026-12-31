@@ -5,7 +5,7 @@ import {
   installSyntheticWallet,
   invokeProviderRequest,
   timeProviderRequest,
-} from './wallet-provider'
+} from '@/e2e/fixtures/wallet-provider'
 
 test.describe('synthetic wallet provider', () => {
   test('app auto-connects and displays the account with no modal interaction', async ({page}) => {

@@ -28,10 +28,13 @@ import dynamic from 'next/dynamic'
 import {Suspense} from 'react'
 import {GenericSkeleton} from '@/components/ui/skeletons'
 
-const WalletSwitcherComponent = dynamic(async () => import('../wallet-switcher').then(mod => mod.WalletSwitcher), {
-  loading: () => <GenericSkeleton height="h-48" />,
-  ssr: false,
-})
+const WalletSwitcherComponent = dynamic(
+  async () => import('@/components/web3/wallet-switcher').then(mod => mod.WalletSwitcher),
+  {
+    loading: () => <GenericSkeleton height="h-48" />,
+    ssr: false,
+  },
+)
 
 export function DynamicWalletSwitcher(props: ComponentProps<typeof WalletSwitcherComponent>) {
   return (

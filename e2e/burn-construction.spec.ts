@@ -2,7 +2,7 @@ import type {Page} from '@playwright/test'
 import type {Address} from 'viem'
 import {expect, test} from '@playwright/test'
 
-import {installNetworkStubs} from './fixtures/network-stubs'
+import {installNetworkStubs} from '@/e2e/fixtures/network-stubs'
 import {
   CONSTRUCTION_TOKEN_ALPHA,
   CONSTRUCTION_TOKEN_BETA,
@@ -12,9 +12,9 @@ import {
   DISPOSABLE_TOKEN,
   SPOOFED_BURNABLE_TOKEN,
   type TokenFixture,
-} from './fixtures/tokens'
-import {getRecordedRequests, installSyntheticWallet, SEPOLIA_CHAIN_ID_HEX} from './fixtures/wallet-provider'
-import {decodeAllBurnTransfers} from './helpers/decode-transaction'
+} from '@/e2e/fixtures/tokens'
+import {getRecordedRequests, installSyntheticWallet, SEPOLIA_CHAIN_ID_HEX} from '@/e2e/fixtures/wallet-provider'
+import {decodeAllBurnTransfers} from '@/e2e/helpers/decode-transaction'
 import {
   acknowledgeAndTypeConfirmation,
   confirmBurn,
@@ -22,7 +22,7 @@ import {
   deselectToken,
   selectToken,
   selectTokenLabel,
-} from './helpers/interaction'
+} from '@/e2e/helpers/interaction'
 
 // Stated literally, not imported from the app: importing BURN_ADDRESS would
 // move both sides of the assertion together and let a mutated constant pass.

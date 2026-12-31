@@ -1,6 +1,6 @@
 import type {Page, Route} from '@playwright/test'
 import type {Address} from 'viem'
-import type {TokenFixture} from './tokens'
+import type {TokenFixture} from '@/e2e/fixtures/tokens'
 
 export type DiscoveryFailureMode = 'http-401' | 'http-403' | 'json-rpc-32600'
 export type ReceiptStatus = 'success' | 'reverted'

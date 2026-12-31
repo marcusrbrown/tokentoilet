@@ -34,7 +34,7 @@ import {Suspense} from 'react'
 import {TransactionQueueSkeleton} from '@/components/ui/skeletons'
 
 const TransactionQueueComponent = dynamic(
-  async () => import('../transaction-queue').then(mod => mod.TransactionQueue),
+  async () => import('@/components/web3/transaction-queue').then(mod => mod.TransactionQueue),
   {
     loading: () => <TransactionQueueSkeleton />,
     ssr: false,

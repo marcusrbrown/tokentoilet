@@ -1,6 +1,6 @@
 import {expect, test} from '@playwright/test'
 import {parseUnits} from 'viem'
-import {installNetworkStubs} from './fixtures/network-stubs'
+import {installNetworkStubs} from '@/e2e/fixtures/network-stubs'
 import {
   CONSTRUCTION_TOKEN_ALPHA,
   CONSTRUCTION_TOKEN_BETA,
@@ -8,16 +8,16 @@ import {
   CONSTRUCTION_TOKEN_GAMMA,
   DISPOSABLE_TOKEN,
   SIX_DECIMAL_TOKEN,
-} from './fixtures/tokens'
-import {getRecordedRequests, installSyntheticWallet} from './fixtures/wallet-provider'
-import {decodeAllBurnTransfers} from './helpers/decode-transaction'
+} from '@/e2e/fixtures/tokens'
+import {getRecordedRequests, installSyntheticWallet} from '@/e2e/fixtures/wallet-provider'
+import {decodeAllBurnTransfers} from '@/e2e/helpers/decode-transaction'
 import {
   acknowledgeAndTypeConfirmation,
   confirmBurn,
   continueToConfirm,
   disconnectWallet,
   selectToken,
-} from './helpers/interaction'
+} from '@/e2e/helpers/interaction'
 
 test.describe('mid-batch failure', () => {
   test('the second of three tokens fails; the first and third still burn, and results distinguish success from failure', async ({

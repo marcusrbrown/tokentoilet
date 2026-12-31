@@ -1,7 +1,7 @@
 import {fireEvent, render, screen} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
+import {NetworkGuard} from '@/components/web3/network-guard'
 import {useWallet} from '@/hooks/use-wallet'
-import {NetworkGuard} from './network-guard'
 
 // Mock the useWallet hook
 vi.mock('@/hooks/use-wallet', () => ({

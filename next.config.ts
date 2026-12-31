@@ -5,7 +5,7 @@ import url from 'node:url'
 import createBundleAnalyzer from '@next/bundle-analyzer'
 import {PHASE_PRODUCTION_BUILD} from 'next/constants.js'
 import {env} from 'std-env'
-import {buildEnv} from './config/build-env'
+import {buildEnv} from '@/config/build-env'
 
 const workspaceRoot = path.dirname(url.fileURLToPath(import.meta.url))
 

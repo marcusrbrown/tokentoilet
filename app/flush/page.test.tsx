@@ -1,7 +1,7 @@
 import {fireEvent, render, screen} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
+import FlushPage from '@/app/flush/page'
 import {useWallet} from '@/hooks/use-wallet'
-import FlushPage from './page'
 
 // Mock dependencies
 vi.mock('@/hooks/use-wallet', () => ({

@@ -1,6 +1,6 @@
 import type {Address} from 'viem'
-import type {RecordedRequest} from '../fixtures/wallet-provider'
 import {decodeFunctionData, erc20Abi} from 'viem'
+import type {RecordedRequest} from '@/e2e/fixtures/wallet-provider'
 
 interface SentTransactionParams {
   readonly from?: Address

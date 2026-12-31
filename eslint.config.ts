@@ -1,4 +1,33 @@
+import type {Rule} from 'eslint'
 import {defineConfig} from '@bfra.me/eslint-config'
+
+// Every node that holds a module path: import, export from, import type, import(), require and Vitest mocks.
+const MODULE_PATHS = [
+  ':matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression) > Literal.source',
+  'TSImportType Literal',
+  'TSExternalModuleReference > Literal',
+  'CallExpression[callee.name="require"] > Literal.arguments:first-child',
+  'CallExpression[callee.object.name="require"][callee.property.name="resolve"] > Literal.arguments:first-child',
+  'CallExpression[callee.object.name="vi"][callee.property.name=/^(mock|doMock|unmock|doUnmock|importActual|importMock)$/] > Literal.arguments:first-child',
+].join(', ')
+
+// A local rule, not `no-restricted-imports`: that one ignores import() and vi.mock(), and overrides below turn it off.
+const preferAliasImports: Rule.RuleModule = {
+  meta: {
+    type: 'suggestion',
+    schema: [],
+    messages: {relative: "Import project files through the '@/' alias, not the relative path '{{path}}'."},
+  },
+  create: context => ({
+    [MODULE_PATHS]: (node: Rule.Node) => {
+      if (node.type !== 'Literal' || typeof node.value !== 'string') return
+      // Relative stylesheet imports are allowed.
+      if (/^\.\.?(?:\/|$)/.test(node.value) && !node.value.endsWith('.css')) {
+        context.report({node, messageId: 'relative', data: {path: node.value}})
+      }
+    },
+  }),
+}
 
 export default defineConfig(
   {
@@ -111,6 +140,19 @@ export default defineConfig(
       'prefer-const': 'error',
       'no-console': ['warn', {allow: ['warn', 'error']}],
     },
+  },
+  {
+    name: 'tokentoilet/import-alias',
+    files: ['**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],
+    ignores: ['**/*.md/**'],
+    plugins: {tokentoilet: {rules: {'prefer-alias-imports': preferAliasImports}}},
+    rules: {'tokentoilet/prefer-alias-imports': 'error'},
+  },
+  {
+    // next.config.ts loads all of these, and its loader resolves '@/' only in next.config.ts itself: an alias
+    // anywhere below it fails the build with "Cannot find module".
+    files: ['config/build-env.ts', 'lib/env/flags.ts', 'lib/env/index.ts', 'lib/env/validate-build-env.ts', 'lib/z.ts'],
+    rules: {'tokentoilet/prefer-alias-imports': 'off'},
   },
   // Override rules for hooks that need to use direct wagmi hooks
   {

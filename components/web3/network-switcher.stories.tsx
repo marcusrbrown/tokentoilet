@@ -2,7 +2,7 @@
 
 import type {Meta, StoryObj} from '@storybook/react'
 
-import {NetworkSwitcher} from './network-switcher'
+import {NetworkSwitcher} from '@/components/web3/network-switcher'
 
 const meta: Meta<typeof NetworkSwitcher> = {
   title: 'Web3/NetworkSwitcher',

@@ -10,9 +10,9 @@ import {
   useTokenDiscovery,
   useTokensByBalance,
   useTokensByChain,
-} from '../../hooks/use-token-discovery'
-import {useWallet} from '../../hooks/use-wallet'
-import {discoverUserTokens, type DiscoveredToken, type TokenDiscoveryResult} from '../../lib/web3/token-discovery'
+} from '@/hooks/use-token-discovery'
+import {useWallet} from '@/hooks/use-wallet'
+import {discoverUserTokens, type DiscoveredToken, type TokenDiscoveryResult} from '@/lib/web3/token-discovery'
 
 /**
  * Performance benchmarks for token discovery operations with large datasets.
@@ -31,7 +31,7 @@ vi.mock('wagmi', () => ({
   useConfig: vi.fn((): Config => ({}) as Config),
 }))
 
-vi.mock('../../lib/web3/token-discovery', () => ({
+vi.mock('@/lib/web3/token-discovery', () => ({
   discoverUserTokens: vi.fn(),
   DEFAULT_TOKEN_DISCOVERY_CONFIG: {
     maxTokensPerChain: 100,
@@ -41,7 +41,7 @@ vi.mock('../../lib/web3/token-discovery', () => ({
   },
 }))
 
-vi.mock('../../hooks/use-wallet', () => ({
+vi.mock('@/hooks/use-wallet', () => ({
   useWallet: vi.fn(),
 }))
 

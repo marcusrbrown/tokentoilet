@@ -29,7 +29,7 @@ import {Suspense} from 'react'
 import {TransactionStatusSkeleton} from '@/components/ui/skeletons'
 
 const TransactionStatusCardComponent = dynamic(
-  async () => import('../transaction-status').then(mod => mod.TransactionStatusCard),
+  async () => import('@/components/web3/transaction-status').then(mod => mod.TransactionStatusCard),
   {
     loading: () => <TransactionStatusSkeleton />,
     ssr: false,

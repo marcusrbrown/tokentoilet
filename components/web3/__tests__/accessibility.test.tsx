@@ -26,14 +26,13 @@ import {render} from '@testing-library/react'
 import React from 'react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 import {axe} from 'vitest-axe'
+import {TokenApproval} from '@/components/web3/token-approval'
+import {TokenDetail} from '@/components/web3/token-detail'
+import {TokenList} from '@/components/web3/token-list'
+import {TokenSelection} from '@/components/web3/token-selection'
 import type {CategorizedToken} from '@/lib/web3/token-filtering'
 import {TokenCategory, TokenValueClass} from '@/lib/web3/token-filtering'
 import {TokenRiskScore} from '@/lib/web3/token-metadata'
-
-import {TokenApproval} from '../token-approval'
-import {TokenDetail} from '../token-detail'
-import {TokenList} from '../token-list'
-import {TokenSelection} from '../token-selection'
 
 // Mock dependencies
 vi.mock('react-hot-toast', () => ({
