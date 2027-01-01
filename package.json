@@ -94,7 +94,7 @@
     "storybook": "10.6.11",
     "tailwind-merge": "3.7.3",
     "tailwindcss": "4.3.5",
-    "tsx": "4.23.16",
+    "tsx": "4.23.18",
     "typescript": "6.0.3",
     "viem": "2.58.16",
     "vite": "8.4.6",
