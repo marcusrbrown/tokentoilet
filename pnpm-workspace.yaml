@@ -5,7 +5,6 @@ allowBuilds:
   '@reown/appkit': true
   '@tailwindcss/oxide': true
   bufferutil: false
-  core-js-pure: false
   esbuild: true
   keccak: false
   sharp: true
@@ -27,6 +26,9 @@ onlyBuiltDependencies:
   - unrs-resolver
 
 overrides:
+  # GHSA-qxr8-q827-836c, GHSA-ph72-6qx5-m2gq, GHSA-w4g8-mp59-hhc3: no patched glob 13. The Storybook
+  # docgen plugin only calls globSync. Drop this once @storybook/react-vite stops pulling glob 13.
+  '@joshwooding/vite-plugin-react-docgen-typescript>glob': ^15.0.14
   # 1.56.0+ declares @x402/* as optional peers but imports them statically, so
   # pnpm skips installing them and the Turbopack build cannot resolve them.
   # The axios override below patches this chain regardless of the pin.
@@ -37,7 +39,6 @@ overrides:
   '@metamask/sdk@>=0.16.0 <=0.33.0': '>=0.33.1'
   '@walletconnect/jsonrpc-ws-connection>ws@>=7.0.0 <7.5.14': 7.5.16
   axios@>=1.0.0 <1.21.0: ^1.21.0
-  bn.js@<4.12.3: '>=4.12.3'
   brace-expansion@<1.1.13 || >=4.0.0 <5.0.9: '>=5.0.9'
   es-toolkit@>=1.26.0 <1.53.1: ^1.53.1
   fast-uri@<3.1.6: '>=3.1.6'
@@ -55,7 +56,6 @@ overrides:
   parse5@>=7.0.0 <8.1.1: '>=8.1.1'
   postcss@<8.5.10: '>=8.5.10'
   probe-image-size@<=7.4.0: '>=7.5.0'
-  qs@>=2.2.5 <6.16.0: '>=6.16.0'
   rollup@>=4.0.0 <4.59.0: '>=4.59.0'
   # GHSA-rfgr-cjwv-66j6: @reown/appkit pins semver 7.7.2 exactly.
   semver@>=7.0.0 <7.8.6: 7.8.6
