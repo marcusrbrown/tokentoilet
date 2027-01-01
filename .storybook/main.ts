@@ -4,18 +4,26 @@ import {mergeConfig} from 'vite'
 
 const modulePath = path.dirname(new URL(import.meta.url).pathname)
 
+// Every Storybook build and dev server gets these instead of real values. `env.ts` validates them.
+const placeholderEnv = {
+  NEXT_PUBLIC_APP_URL: 'http://localhost:6006',
+  NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: '00000000000000000000000000000000',
+}
+
+// Stories must not reach the network: the browser itself refuses anything but Storybook's own origin.
+const contentSecurityPolicy = [
+  "default-src 'self' data: blob:",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:",
+  "style-src 'self' 'unsafe-inline'",
+].join('; ')
+
 const config: StorybookConfig = {
   stories: [
     '../components/**/*.stories.@(js|jsx|mjs|ts|tsx)',
     '../app/**/*.stories.@(js|jsx|mjs|ts|tsx)',
     '../lib/**/*.stories.@(js|jsx|mjs|ts|tsx)',
   ],
-  addons: [
-    '@storybook/addon-essentials',
-    '@storybook/addon-interactions',
-    '@storybook/addon-links',
-    '@storybook/addon-themes',
-  ],
+  addons: ['@storybook/addon-docs', '@storybook/addon-links', '@storybook/addon-themes'],
   framework: {
     name: '@storybook/nextjs-vite',
     options: {
@@ -46,6 +54,7 @@ const config: StorybookConfig = {
     },
   },
   staticDirs: ['../public'],
+  previewHead: head => `<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy}">${head ?? ''}`,
   // Enable Next.js features
   features: {
     experimentalRSC: true,
@@ -60,6 +69,23 @@ const config: StorybookConfig = {
   // Vite reads postcss.config.mjs itself, which is what runs TailwindCSS v4.
   viteFinal: async config =>
     mergeConfig(config, {
+      plugins: [
+        {
+          // The Next.js plugin compiles NEXT_PUBLIC_* from .env files and the shell into the bundle.
+          // Running after it, drop every one of those and define the placeholders.
+          name: 'storybook-placeholder-env',
+          enforce: 'post',
+          config(viteConfig: {define?: Record<string, unknown>}) {
+            const define = (viteConfig.define ??= {})
+            for (const key of Object.keys(define)) {
+              if (key.startsWith('process.env.NEXT_PUBLIC_')) delete define[key]
+            }
+            for (const [name, value] of Object.entries(placeholderEnv)) {
+              define[`process.env.${name}`] = JSON.stringify(value)
+            }
+          },
+        },
+      ],
       resolve: {
         alias: {
           '@': path.resolve(modulePath, '../'),

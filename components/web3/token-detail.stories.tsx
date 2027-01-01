@@ -35,6 +35,8 @@ const meta: Meta<typeof TokenDetail> = {
         component:
           'Detailed token information component with extended metadata, security assessments, and action buttons. Supports modal and inline display modes with risk-based visual indicators.',
       },
+      // The modal portals into document.body and locks scrolling: give each docs story its own frame.
+      story: {inline: false, height: '600px'},
     },
   },
   tags: ['autodocs'],

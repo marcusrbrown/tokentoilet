@@ -122,6 +122,7 @@ Explore and develop components interactively with Storybook:
 pnpm storybook
 
 # Build static Storybook for deployment
+# (Storybook always uses placeholder NEXT_PUBLIC_* values and never reads yours from .env.local)
 pnpm build-storybook
 
 # Validate design system completeness
