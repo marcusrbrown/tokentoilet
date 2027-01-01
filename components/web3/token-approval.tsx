@@ -126,11 +126,14 @@ function ApprovalAmountInput({token, currentAmount, onAmountChange, disabled, lo
     }
   }
 
-  // Text that is not an amount was never applied, so it must not stay on screen as if it had been.
+  // Once the field is left, it must not show anything other than the amount that will be signed.
   const handleBlur = () => {
     if (typed === null) return
+    // parseUnits rounds away decimals the token does not have, instead of rejecting them.
+    const extraDigits = typed.split('.')[1]?.slice(token.decimals) ?? ''
     try {
       parseUnits(typed, token.decimals)
+      if (/[1-9]/.test(extraDigits)) setTyped(null)
     } catch {
       setTyped(null)
     }

@@ -52,68 +52,70 @@ const field = () => screen.getByRole<HTMLInputElement>('textbox')
 const type = (value: string) => fireEvent.change(field(), {target: {value}})
 const click = (name: string) => fireEvent.click(screen.getByRole('button', {name}))
 
-function signedAmount() {
+function expectSigned(amount: bigint) {
   click('Approve USDC')
   expect(writeContract).toHaveBeenCalledTimes(1)
   expect(writeContract).toHaveBeenCalledWith(
-    expect.objectContaining({functionName: 'approve', args: [SPENDER, expect.any(BigInt)]}),
+    expect.objectContaining({functionName: 'approve', args: [SPENDER, amount]}),
   )
-  return (writeContract.mock.calls[0]?.[0] as {args: [Address, bigint]}).args[1]
 }
 
 describe('TokenApproval: the amount passed to approve', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    vi.mocked(useAccount).mockReturnValue({address: '0x1111111111111111111111111111111111111111'} as never)
+    vi.mocked(useAccount, {partial: true}).mockReturnValue({address: '0x1111111111111111111111111111111111111111'})
     vi.mocked(useChainId).mockReturnValue(1)
-    vi.mocked(useWallet).mockReturnValue({isConnected: true, getUnsupportedNetworkError: () => null} as never)
-    vi.mocked(useTransactionQueue).mockReturnValue({addTransaction: vi.fn()} as never)
-    vi.mocked(useReadContract).mockReturnValue({
+    vi.mocked(useWallet, {partial: true}).mockReturnValue({
+      isConnected: true,
+      getUnsupportedNetworkError: () => null,
+    })
+    vi.mocked(useTransactionQueue, {partial: true}).mockReturnValue({addTransaction: vi.fn()})
+    vi.mocked(useReadContract, {partial: true}).mockReturnValue({
       data: BigInt(0),
       isLoading: false,
       refetch: vi.fn().mockResolvedValue({}),
       error: null,
-    } as never)
-    vi.mocked(useEstimateGas).mockReturnValue({data: BigInt(50000), isLoading: false, error: null} as never)
-    vi.mocked(useWriteContract).mockReturnValue({writeContract, isPending: false} as never)
+    })
+    vi.mocked(useEstimateGas, {partial: true}).mockReturnValue({data: BigInt(50000), isLoading: false, error: null})
+    vi.mocked(useWriteContract, {partial: true}).mockReturnValue({writeContract, isPending: false})
   })
 
   describe('is what it was before', () => {
     it('is the balance by default', () => {
       renderApproval()
-      expect(signedAmount()).toBe(BALANCE)
+      expectSigned(BALANCE)
     })
 
     it('is max uint256 after choosing unlimited approval', () => {
       renderApproval()
       click('Use Unlimited Approval')
-      expect(signedAmount()).toBe(maxUint256)
+      expectSigned(maxUint256)
     })
 
     it('is the balance again after going back to a specific amount', () => {
       renderApproval()
       click('Use Unlimited Approval')
       click('Use Specific Amount')
-      expect(signedAmount()).toBe(BALANCE)
+      expectSigned(BALANCE)
     })
 
     it('is the typed number in token units', () => {
       renderApproval()
       type('12.5')
-      expect(signedAmount()).toBe(BigInt(12_500_000))
+      expectSigned(BigInt(12_500_000))
     })
 
     it('stays max uint256 under useInfiniteApproval, whatever is typed', () => {
       renderApproval({useInfiniteApproval: true})
       type('5')
-      expect(signedAmount()).toBe(maxUint256)
+      expectSigned(maxUint256)
     })
 
     it.each(['', 'Unlimited', '∞', 'abc'])('stays the last valid amount when the field holds %j', text => {
       renderApproval()
       type('25')
       type(text)
-      expect(signedAmount()).toBe(BigInt(25_000_000))
+      expectSigned(BigInt(25_000_000))
     })
   })
 
@@ -134,7 +136,7 @@ describe('TokenApproval: the amount passed to approve', () => {
       click('Use Specific Amount')
 
       expect(field()).toHaveValue('1000')
-      expect(signedAmount()).toBe(BALANCE)
+      expectSigned(BALANCE)
     })
 
     it.each(['', 'Unlimited', 'abc'])('returns to the amount that will be signed when %j is left', text => {
@@ -148,11 +150,33 @@ describe('TokenApproval: the amount passed to approve', () => {
       expect(field()).toHaveValue('25')
     })
 
-    it('leaves valid text as typed on blur', () => {
-      renderApproval()
-      type('25.50')
+    it.each([
+      [0, '0.5', '1', BigInt(1)],
+      [0, '0.4', '0', BigInt(0)],
+      [6, '1.23456789', '1.234568', BigInt(1_234_568)],
+    ])('with %i decimals, shows what %j was rounded to once the field is left', (decimals, text, shown, signed) => {
+      renderApproval({token: {...token, decimals}})
+      type(text)
+
       fireEvent.blur(field())
-      expect(field()).toHaveValue('25.50')
+
+      expect(field()).toHaveValue(shown)
+      // A zero approval is already covered by a zero allowance, so there is nothing to press.
+      if (signed > BigInt(0)) expectSigned(signed)
+    })
+
+    it.each([
+      ['25.50', BigInt(25_500_000)],
+      ['1.230000000', BigInt(1_230_000)],
+      ['1.', BigInt(1_000_000)],
+    ])('leaves %j as typed, because it is exactly what will be signed', (text, signed) => {
+      renderApproval()
+      type(text)
+
+      fireEvent.blur(field())
+
+      expect(field()).toHaveValue(text)
+      expectSigned(signed)
     })
 
     it('says "Unlimited" once the typed number is max uint256', () => {
@@ -160,7 +184,7 @@ describe('TokenApproval: the amount passed to approve', () => {
       type('115792089237316195423570985008687907853269984665640564039457584007913129.639935')
 
       expect(field()).toHaveValue('Unlimited')
-      expect(signedAmount()).toBe(maxUint256)
+      expectSigned(maxUint256)
     })
   })
 })

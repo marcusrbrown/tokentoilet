@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-return, unused-imports/no-unused-vars */
 import type {Address} from 'viem'
+import {QueryClient} from '@tanstack/react-query'
 import {renderHook, waitFor} from '@testing-library/react'
 import toast from 'react-hot-toast'
 import {erc20Abi} from 'viem'
@@ -429,7 +430,15 @@ describe('useTokenApproval', () => {
     ])('names the approval in the toast (unlimited: %s)', (useInfiniteApproval, message) => {
       renderHook(() => useTokenApproval({...mockConfig, useInfiniteApproval}))
 
-      vi.mocked(useWriteContract).mock.calls[0]?.[0]?.mutation?.onSuccess?.('0xabc123', {} as any, {}, {} as any)
+      const variables = {
+        address: mockTokenAddress,
+        abi: erc20Abi,
+        functionName: 'approve',
+        args: [mockSpenderAddress, mockToken.balance],
+      } as const
+      const context = {client: new QueryClient(), meta: undefined}
+      const mutation = vi.mocked(useWriteContract).mock.calls[0]?.[0]?.mutation
+      mutation?.onSuccess?.('0xabc123', variables, undefined, context)
 
       expect(toast.success).toHaveBeenCalledWith(message)
     })
