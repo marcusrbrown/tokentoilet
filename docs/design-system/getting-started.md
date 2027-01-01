@@ -41,7 +41,7 @@ The design system relies on these key dependencies:
     "react-hot-toast": "^2.6.0"
   },
   "devDependencies": {
-    "@storybook/react": "9.x",
+    "@storybook/react": "10.x",
     "@storybook/nextjs-vite": "10.x",
     "class-variance-authority": "^0.7.x",
     "clsx": "^2.x",

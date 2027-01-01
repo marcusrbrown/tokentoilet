@@ -181,6 +181,28 @@ jobs:
           path: storybook-static/
           retention-days: 7
 
+      - name: Resolve Playwright Version
+        id: playwright-version
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright Browsers
+        id: playwright-cache
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}
+          path: ~/.cache/ms-playwright
+
+      - name: Install Playwright Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Install Playwright System Dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
+
+      - name: Check Stories Render
+        run: pnpm run validate:story-render
+
   # Security and Quality Checks
   security-audit:
     name: Security Audit

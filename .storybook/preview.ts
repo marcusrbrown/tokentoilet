@@ -8,19 +8,9 @@ import React from 'react'
 import {http, WagmiProvider} from 'wagmi'
 import './storybook.css'
 
-// Set up environment variables for Storybook before any imports that use env.ts
-if (globalThis.process === undefined) {
-  globalThis.process = {
-    env: {
-      NEXT_PUBLIC_APP_URL: 'http://localhost:6006',
-      NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: 'a1b2c3d4e5f6789012345678901234567890abcd',
-      NEXT_PUBLIC_ENABLE_ANALYTICS: 'false',
-      NEXT_PUBLIC_ENABLE_TESTNETS: 'false',
-      NODE_ENV: 'development',
-      SKIP_ENV_VALIDATION: 'true', // This will skip env validation in Storybook
-    },
-  } as unknown as NodeJS.Process
-}
+// `next/constants.js`, which env.ts imports, reads `process?.features`, so `process` has to exist.
+// Environment values are not read from here: .storybook/main.ts compiles them into the bundle.
+globalThis.process ??= {env: {}} as unknown as NodeJS.Process
 
 // Define networks for Storybook with proper typing
 const networks: [AppKitNetwork, ...AppKitNetwork[]] = [mainnet, polygon, arbitrum]
@@ -69,7 +59,27 @@ const testQueryClient = new QueryClient({
   },
 })
 
+const isJsonSafe = (value: unknown): boolean => {
+  try {
+    JSON.stringify(value)
+    return true
+  } catch {
+    return false
+  }
+}
+
 const preview: Preview = {
+  // The object control JSON-encodes its value, which throws on BigInt token balances and takes the
+  // whole docs page down. Turn the control off for those args only.
+  argTypesEnhancers: [
+    ({argTypes, initialArgs}) => {
+      const unsafe = Object.entries(initialArgs).filter(([, value]) => !isJsonSafe(value))
+      return {
+        ...argTypes,
+        ...Object.fromEntries(unsafe.map(([name]) => [name, {...argTypes[name], name, control: {disable: true}}])),
+      }
+    },
+  ],
   parameters: {
     // Next.js App Router support
     nextjs: {
@@ -86,31 +96,18 @@ const preview: Preview = {
     },
     // Layout configuration
     layout: 'centered',
-    // Backgrounds configuration for light/dark theme testing
+    // Backgrounds to pick from the toolbar. None is preselected, so the app's own CSS paints the page.
     backgrounds: {
-      default: 'light',
-      values: [
-        {
-          name: 'light',
-          value: '#ffffff',
-        },
-        {
-          name: 'dark',
-          value: '#0f172a',
-        },
-        {
-          name: 'violet-light',
-          value: '#f5f3ff',
-        },
-        {
-          name: 'violet-dark',
-          value: '#2d1b69',
-        },
-      ],
+      options: {
+        light: {name: 'light', value: '#ffffff'},
+        dark: {name: 'dark', value: '#0f172a'},
+        'violet-light': {name: 'violet-light', value: '#f5f3ff'},
+        'violet-dark': {name: 'violet-dark', value: '#2d1b69'},
+      },
     },
     // Viewport configuration for responsive design testing
     viewport: {
-      viewports: {
+      options: {
         mobile: {
           name: 'Mobile',
           styles: {
@@ -148,6 +145,8 @@ const preview: Preview = {
     // Theme provider decorator for dark/light mode support
     (StoryComponent, context) => {
       const theme = (context.globals.theme as string) || 'light'
+      // A docs page stacks many stories, so none of them takes the full viewport height there.
+      const inDocs = context.viewMode === 'docs'
 
       return React.createElement(
         ThemeProvider,
@@ -160,7 +159,7 @@ const preview: Preview = {
         React.createElement(
           'div',
           {
-            className: `min-h-screen bg-gradient-to-br from-violet-50 to-blue-50 dark:from-slate-900 dark:to-violet-900 p-4`,
+            className: `${inDocs ? '' : 'min-h-screen '}bg-gradient-to-br from-violet-50 to-blue-50 dark:from-slate-900 dark:to-violet-900 p-4`,
             'data-theme': theme,
           },
           React.createElement(StoryComponent),
