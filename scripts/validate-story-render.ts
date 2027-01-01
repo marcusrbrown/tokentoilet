@@ -170,10 +170,16 @@ async function checkEntry(browser: Browser, origin: string, entry: Entry): Promi
 async function main(): Promise<void> {
   const index = JSON.parse(await readFile(join(STATIC_DIR, 'index.json'), 'utf8')) as {entries: Record<string, Entry>}
   const entries = Object.values(index.entries)
-  if (entries.length === 0) throw new Error(`No stories in ${STATIC_DIR}/index.json`)
+  const docs = entries.filter(entry => entry.type === 'docs').length
+  const stories = entries.length - docs
+  if (stories === 0 || docs === 0) {
+    throw new Error(`${STATIC_DIR}/index.json lists ${stories} stories and ${docs} docs pages; both should be there`)
+  }
   const unknown = [...RENDERS_NOTHING].filter(id => !(id in index.entries))
   if (unknown.length > 0) throw new Error(`RENDERS_NOTHING lists stories that do not exist: ${unknown.join(', ')}`)
 
+  // Launched before the server listens: if the browser is missing, nothing is left to keep Node alive.
+  const browser = await chromium.launch()
   const server = createServer((request, response) => {
     const {pathname} = new URL(request.url ?? '/', 'http://localhost')
     readFile(join(STATIC_DIR, normalize(pathname))).then(
@@ -187,7 +193,6 @@ async function main(): Promise<void> {
   const origin = `http://127.0.0.1:${address.port}`
 
   const started = Date.now()
-  const browser = await chromium.launch()
   const failures: string[] = []
   try {
     const queue = entries.values()
@@ -202,8 +207,8 @@ async function main(): Promise<void> {
     }
     await Promise.all(Array.from({length: Math.min(4, availableParallelism())}, worker))
   } finally {
-    await browser.close()
     server.close()
+    await browser.close()
   }
 
   const seconds = Math.round((Date.now() - started) / 1000)
@@ -213,7 +218,7 @@ async function main(): Promise<void> {
     process.exitCode = 1
     return
   }
-  consola.success(`All ${entries.length} stories and docs pages render (${seconds}s)`)
+  consola.success(`All ${stories} stories and ${docs} docs pages render (${seconds}s)`)
 }
 
 main().catch((error: unknown) => {
