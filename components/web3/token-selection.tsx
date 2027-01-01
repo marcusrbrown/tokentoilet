@@ -568,14 +568,15 @@ export function TokenSelection({
                     variant={
                       preset.variant === 'error' ? 'destructive' : preset.variant === 'warning' ? 'outline' : 'outline'
                     }
-                    className="h-auto p-4 flex-col items-start text-left"
+                    // Button sets `whitespace-nowrap`, which would push a description out of its card.
+                    className="h-auto p-4 flex-col items-start justify-start text-left whitespace-normal"
                     onClick={() => handleQuickSelection(preset.criteria)}
                   >
                     <div className="flex items-center gap-2 mb-1">
                       {preset.icon}
                       <span className="font-medium">{preset.label}</span>
                     </div>
-                    <span className="text-xs opacity-75">{preset.description}</span>
+                    <span className="max-w-full break-words text-xs opacity-75">{preset.description}</span>
                   </Button>
                 ))}
               </div>

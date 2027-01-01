@@ -4,7 +4,7 @@ import type {Address} from 'viem'
 import {cva, type VariantProps} from 'class-variance-authority'
 import {AlertTriangle, CheckCircle, Clock, DollarSign, Info, Loader2, RefreshCw, Settings, Zap} from 'lucide-react'
 import React, {useState} from 'react'
-import {formatUnits, parseUnits} from 'viem'
+import {formatUnits, maxUint256, parseUnits} from 'viem'
 import {Button} from '@/components/ui/button'
 import {Input} from '@/components/ui/input'
 import {Modal} from '@/components/ui/modal'
@@ -94,6 +94,11 @@ export interface TokenApprovalProps extends VariantProps<typeof tokenApprovalVar
   onApprovalStart?: () => void
 }
 
+/** Max uint256 is what "unlimited approval" signs; every smaller amount is shown as its number. */
+function formatAllowance(amount: bigint, decimals: number): string {
+  return amount === maxUint256 ? 'Unlimited' : formatUnits(amount, decimals)
+}
+
 /**
  * Approval amount input component
  */
@@ -102,14 +107,17 @@ interface ApprovalAmountInputProps {
   currentAmount: bigint
   onAmountChange: (amount: bigint) => void
   disabled?: boolean
+  /** The caller requires unlimited approval, so no other amount can be chosen here */
+  locked: boolean
 }
 
-function ApprovalAmountInput({token, currentAmount, onAmountChange, disabled}: ApprovalAmountInputProps) {
-  const [inputValue, setInputValue] = useState(() => formatUnits(currentAmount ?? BigInt(0), token.decimals))
-  const [isInfinite, setIsInfinite] = useState(false)
+function ApprovalAmountInput({token, currentAmount, onAmountChange, disabled, locked}: ApprovalAmountInputProps) {
+  // What the user has typed. While null, the field shows the amount that would be signed.
+  const [typed, setTyped] = useState<string | null>(null)
+  const isInfinite = currentAmount === maxUint256
 
   const handleInputChange = (value: string) => {
-    setInputValue(value)
+    setTyped(value)
     try {
       const parsed = parseUnits(value, token.decimals)
       onAmountChange(parsed)
@@ -118,19 +126,22 @@ function ApprovalAmountInput({token, currentAmount, onAmountChange, disabled}: A
     }
   }
 
-  const handleInfiniteToggle = () => {
-    const newIsInfinite = !isInfinite
-    setIsInfinite(newIsInfinite)
-    if (newIsInfinite) {
-      // Set to max uint256
-      const maxAmount = BigInt('0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff')
-      onAmountChange(maxAmount)
-      setInputValue('∞')
-    } else {
-      // Reset to token balance
-      onAmountChange(token.balance)
-      setInputValue(formatUnits(token.balance, token.decimals))
+  // Once the field is left, it must not show anything other than the amount that will be signed.
+  const handleBlur = () => {
+    if (typed === null) return
+    // parseUnits rounds away decimals the token does not have, instead of rejecting them.
+    const extraDigits = typed.split('.')[1]?.slice(token.decimals) ?? ''
+    try {
+      parseUnits(typed, token.decimals)
+      if (/[1-9]/.test(extraDigits)) setTyped(null)
+    } catch {
+      setTyped(null)
     }
+  }
+
+  const handleInfiniteToggle = () => {
+    setTyped(null)
+    onAmountChange(isInfinite ? token.balance : maxUint256)
   }
 
   return (
@@ -141,17 +152,18 @@ function ApprovalAmountInput({token, currentAmount, onAmountChange, disabled}: A
           variant="ghost"
           size="sm"
           onClick={handleInfiniteToggle}
-          disabled={disabled}
+          disabled={(disabled ?? false) || locked}
           className="text-xs text-violet-600 hover:text-violet-700 dark:text-violet-400"
         >
-          {isInfinite ? 'Use Specific Amount' : 'Use Infinite Approval'}
+          {isInfinite ? 'Use Specific Amount' : 'Use Unlimited Approval'}
         </Button>
       </div>
       <div className="relative">
         <Input
           type="text"
-          value={inputValue}
+          value={isInfinite ? 'Unlimited' : (typed ?? formatUnits(currentAmount ?? BigInt(0), token.decimals))}
           onChange={e => handleInputChange(e.target.value)}
+          onBlur={handleBlur}
           disabled={(disabled ?? false) || isInfinite}
           placeholder="0.0"
           className="pr-16"
@@ -164,7 +176,7 @@ function ApprovalAmountInput({token, currentAmount, onAmountChange, disabled}: A
         <span>
           Balance: {formatUnits(token.balance, token.decimals)} {token.symbol}
         </span>
-        {isInfinite && <span className="text-violet-600 dark:text-violet-400">Infinite approval selected</span>}
+        {isInfinite && <span className="text-violet-600 dark:text-violet-400">Unlimited approval selected</span>}
       </div>
     </div>
   )
@@ -322,7 +334,7 @@ export function TokenApproval({
         <div className="flex items-center justify-between">
           <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Current Allowance</span>
           <span className="text-sm text-gray-600 dark:text-gray-400">
-            {formatUnits(approvalState.currentAllowance, token.decimals)} {token.symbol}
+            {formatAllowance(approvalState.currentAllowance, token.decimals)} {token.symbol}
           </span>
         </div>
       </div>
@@ -335,6 +347,7 @@ export function TokenApproval({
             currentAmount={approvalState.approvalAmount}
             onAmountChange={setApprovalAmount}
             disabled={approvalState.isPending}
+            locked={useInfiniteApproval}
           />
         </div>
       )}
@@ -415,7 +428,7 @@ export function TokenApproval({
             <p className="font-medium mb-1">About Token Approvals</p>
             <p>
               Approving tokens allows the disposal contract to transfer your tokens on your behalf. You can approve the
-              exact amount or use infinite approval for convenience.
+              exact amount or use unlimited approval for convenience.
             </p>
           </div>
         </div>

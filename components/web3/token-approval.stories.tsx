@@ -34,7 +34,7 @@ const meta: Meta<typeof TokenApproval> = {
     docs: {
       description: {
         component:
-          'Token approval workflow component for ERC-20 token approvals. Supports infinite and custom approval amounts with gas estimation and status tracking.',
+          'Token approval workflow component for ERC-20 token approvals. Supports unlimited and custom approval amounts with gas estimation and status tracking.',
       },
     },
   },
@@ -52,7 +52,7 @@ const meta: Meta<typeof TokenApproval> = {
     },
     useInfiniteApproval: {
       control: 'boolean',
-      description: 'Use infinite approval by default',
+      description: 'Use unlimited approval by default',
     },
     showAdvanced: {
       control: 'boolean',
@@ -97,7 +97,7 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Default token approval workflow with infinite approval enabled.',
+        story: 'Default token approval workflow with unlimited approval enabled.',
       },
     },
   },
@@ -122,7 +122,7 @@ export const CustomAmount: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Token approval with custom amount (1,000 tokens instead of infinite).',
+        story: 'Token approval with custom amount (1,000 tokens instead of unlimited).',
       },
     },
   },
@@ -223,7 +223,7 @@ export const HighValueToken: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'High-value token approval with prominent value display and custom amount recommended over infinite.',
+        story: 'High-value token approval with prominent value display and custom amount recommended over unlimited.',
       },
     },
   },
