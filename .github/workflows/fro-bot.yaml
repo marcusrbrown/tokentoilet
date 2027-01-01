@@ -310,10 +310,6 @@ env:
        Focus repos (check these every run; the list should evolve over
        time — drop repos that consistently have nothing actionable, add
        repos that become relevant):
-       - `marcusrbrown/yield-farmer` — DeFi/yield strategy patterns, Fro Bot
-         prompt evolution, Web3 safety checks, single-issue autohealing
-       - `marcusrbrown/poly` — capability-ABC layering, Python cost patterns
-         applicable to TypeScript, CI safety practices
        - `marcusrbrown/renovate-config` — dependency governance patterns
        - `marcusrbrown/.github` — shared repository conventions, org-level
          workflows and templates
@@ -332,6 +328,13 @@ env:
        only when there's a clear Next.js/TypeScript equivalent.
 
        Hard boundaries:
+       - This report is public, so name only public repositories. Before you
+         name one, run `gh repo view <owner>/<repo> --json visibility` in this
+         run, and name it only if the result is PUBLIC. Leave out every other
+         repository and everything about it, and do not say that you left
+         something out. This also covers items carried over from an earlier
+         report, and it wins over any instruction to note a skipped
+         repository.
        - NEVER modify other repositories. Observation only.
        - NEVER open PRs, issues, or comments in other repositories.
        - NEVER clone or check out other repositories.
