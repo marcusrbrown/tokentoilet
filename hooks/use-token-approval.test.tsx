@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-return, unused-imports/no-unused-vars */
 import type {Address} from 'viem'
 import {renderHook, waitFor} from '@testing-library/react'
+import toast from 'react-hot-toast'
 import {erc20Abi} from 'viem'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 import {useAccount, useChainId, useEstimateGas, useReadContract, useWriteContract} from 'wagmi'
@@ -420,6 +421,17 @@ describe('useTokenApproval', () => {
       await waitFor(() => {
         expect(mockAddTransaction).toHaveBeenCalled()
       })
+    })
+
+    it.each([
+      [true, 'Unlimited USDC approval submitted'],
+      [false, 'USDC approval submitted'],
+    ])('names the approval in the toast (unlimited: %s)', (useInfiniteApproval, message) => {
+      renderHook(() => useTokenApproval({...mockConfig, useInfiniteApproval}))
+
+      vi.mocked(useWriteContract).mock.calls[0]?.[0]?.mutation?.onSuccess?.('0xabc123', {} as any, {}, {} as any)
+
+      expect(toast.success).toHaveBeenCalledWith(message)
     })
   })
 

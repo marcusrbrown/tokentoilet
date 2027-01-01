@@ -1,4 +1,5 @@
 import {fireEvent, render, screen} from '@testing-library/react'
+import {formatUnits, maxUint96, maxUint256} from 'viem'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 import {TokenApproval} from '@/components/web3/token-approval'
 import type {UseTokenApprovalReturn} from '@/hooks/use-token-approval'
@@ -92,6 +93,49 @@ describe('TokenApproval', () => {
       render(<TokenApproval {...defaultProps} />)
 
       expect(screen.getByRole('button', {name: /approve test/i})).toBeInTheDocument()
+    })
+  })
+
+  describe('Unlimited amounts', () => {
+    const renderWith = (approvalState: Partial<UseTokenApprovalReturn['approvalState']>, decimals = 18) => {
+      mockUseTokenApproval.mockReturnValue({
+        ...baseMockReturn,
+        approvalState: {...baseMockReturn.approvalState, ...approvalState},
+      })
+      render(<TokenApproval {...defaultProps} token={{...mockToken, decimals}} showAdvanced />)
+      return {
+        field: screen.getByRole('textbox'),
+        allowance: screen.getByText('Current Allowance').nextElementSibling,
+      }
+    }
+
+    it.each([0, 6, 8, 18])('says "Unlimited" for max uint256 with %i decimals', decimals => {
+      const {field, allowance} = renderWith({approvalAmount: maxUint256, currentAllowance: maxUint256}, decimals)
+
+      expect(field).toHaveValue('Unlimited')
+      expect(allowance).toHaveTextContent(/^Unlimited TEST$/)
+    })
+
+    it.each([
+      ['an unlimited amount', maxUint256, 'Use Specific Amount'],
+      ['a specific amount', BigInt(1), 'Use Unlimited Approval'],
+    ])('uses one word, "unlimited", for %s', (_, approvalAmount, toggle) => {
+      renderWith({approvalAmount})
+
+      expect(screen.getByRole('button', {name: toggle})).toBeInTheDocument()
+      expect(screen.getByText(/or use unlimited approval for convenience/)).toBeInTheDocument()
+      expect(screen.queryByText('Unlimited approval selected') !== null).toBe(approvalAmount === maxUint256)
+      expect(document.body).not.toHaveTextContent(/infinite/i)
+    })
+
+    it.each([
+      ['one below max uint256', maxUint256 - BigInt(1), 6],
+      ['max uint96', maxUint96, 18],
+    ])('shows the number for %s', (_, amount, decimals) => {
+      const {field, allowance} = renderWith({approvalAmount: amount, currentAllowance: amount}, decimals)
+
+      expect(field).toHaveValue(formatUnits(amount, decimals))
+      expect(allowance).toHaveTextContent(`${formatUnits(amount, decimals)} TEST`)
     })
   })
 

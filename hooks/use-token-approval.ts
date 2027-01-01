@@ -156,7 +156,7 @@ export function useTokenApproval(config: TokenApprovalConfig): UseTokenApprovalR
           type: 'approval',
           title: `Approve ${token.symbol}`,
           description: shouldUseInfinite
-            ? `Infinite approval for ${token.symbol}`
+            ? `Unlimited approval for ${token.symbol}`
             : `Approve ${formatUnits(finalApprovalAmount, token.decimals)} ${token.symbol}`,
           value: finalApprovalAmount,
           to: spender,
@@ -164,7 +164,7 @@ export function useTokenApproval(config: TokenApprovalConfig): UseTokenApprovalR
         })
 
         toast.success(
-          shouldUseInfinite ? `Infinite ${token.symbol} approval submitted` : `${token.symbol} approval submitted`,
+          shouldUseInfinite ? `Unlimited ${token.symbol} approval submitted` : `${token.symbol} approval submitted`,
         )
 
         // Auto-refresh allowance after successful approval
