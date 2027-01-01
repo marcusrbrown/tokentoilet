@@ -42,7 +42,7 @@ The design system relies on these key dependencies:
   },
   "devDependencies": {
     "@storybook/react": "9.x",
-    "@storybook/nextjs": "9.x",
+    "@storybook/nextjs-vite": "10.x",
     "class-variance-authority": "^0.7.x",
     "clsx": "^2.x",
     "tailwind-merge": "^2.x"

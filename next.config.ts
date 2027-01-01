@@ -1,5 +1,4 @@
 import type {NextConfig} from 'next'
-import type {Configuration} from 'webpack'
 import path from 'node:path'
 import url from 'node:url'
 import createBundleAnalyzer from '@next/bundle-analyzer'
@@ -87,7 +86,8 @@ const nextConfig: NextConfig = {
     tsconfigPath: buildEnv.NEXT_BUILD_ENV_TSCONFIG,
   },
 
-  webpack: (config: Configuration) => {
+  // Typed structurally: `webpack` is not a dependency, Next.js bundles its own copy.
+  webpack: (config: {resolve?: {alias?: Record<string, unknown>}}) => {
     // Ignore react-native async-storage import from MetaMask SDK (web-only app)
     if (config.resolve) {
       config.resolve.alias = {

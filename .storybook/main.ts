@@ -1,5 +1,6 @@
-import type {StorybookConfig} from '@storybook/nextjs'
+import type {StorybookConfig} from '@storybook/nextjs-vite'
 import * as path from 'node:path'
+import {mergeConfig} from 'vite'
 
 const modulePath = path.dirname(new URL(import.meta.url).pathname)
 
@@ -16,11 +17,8 @@ const config: StorybookConfig = {
     '@storybook/addon-themes',
   ],
   framework: {
-    name: '@storybook/nextjs',
+    name: '@storybook/nextjs-vite',
     options: {
-      image: {
-        loading: 'eager',
-      },
       nextConfigPath: path.resolve(process.cwd(), 'next.config.ts'),
     },
   },
@@ -58,32 +56,23 @@ const config: StorybookConfig = {
   core: {
     disableTelemetry: true,
   },
-  // Enhanced webpack configuration for design token support
-  webpackFinal: async config => {
-    // Ensure proper path resolution for design tokens and utilities
-    if (config.resolve) {
-      config.resolve.alias = {
-        ...config.resolve.alias,
-        '@': path.resolve(modulePath, '../'),
-        '@/components': path.resolve(modulePath, '../components'),
-        '@/lib': path.resolve(modulePath, '../lib'),
-        '@/hooks': path.resolve(modulePath, '../hooks'),
-        '@/app': path.resolve(modulePath, '../app'),
-        'thread-stream': path.resolve(modulePath, '../config/stubs/empty-module.ts'),
-        'sonic-boom': path.resolve(modulePath, '../config/stubs/empty-module.ts'),
-        accounts: path.resolve(modulePath, '../config/stubs/empty-module.ts'),
-      }
-
-      // Ensure TypeScript and design token files are processed correctly
-      config.resolve.extensions = [...(config.resolve.extensions || []), '.ts', '.tsx', '.js', '.jsx']
-    }
-
-    // Ensure CSS modules and PostCSS are handled correctly for TailwindCSS v4
-    // TailwindCSS v4 uses PostCSS automatically via @tailwindcss/postcss
-    // Storybook with Next.js framework already handles CSS processing correctly
-
-    return config
-  },
+  // Path aliases for design tokens and utilities, and stubs for Node-only transports.
+  // Vite reads postcss.config.mjs itself, which is what runs TailwindCSS v4.
+  viteFinal: async config =>
+    mergeConfig(config, {
+      resolve: {
+        alias: {
+          '@': path.resolve(modulePath, '../'),
+          '@/components': path.resolve(modulePath, '../components'),
+          '@/lib': path.resolve(modulePath, '../lib'),
+          '@/hooks': path.resolve(modulePath, '../hooks'),
+          '@/app': path.resolve(modulePath, '../app'),
+          'thread-stream': path.resolve(modulePath, '../config/stubs/empty-module.ts'),
+          'sonic-boom': path.resolve(modulePath, '../config/stubs/empty-module.ts'),
+          accounts: path.resolve(modulePath, '../config/stubs/empty-module.ts'),
+        },
+      },
+    }),
 }
 
 export default config
